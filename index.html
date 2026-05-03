@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <h1>Employee Management</h1>
+    </div>
+    <div id="userBox" class="user-box hidden">
+      <span id="loggedUser"></span>
+      <button class="help-btn-nav" onclick="openHelp()">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        Help Center
+      </button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Authentication Section -->
+    <section id="authSection">
+      <div class="card auth-card">
+        <div class="tabs">
+          <button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
+          <button id="signupTab" onclick="showAuth('signup')">Sign Up</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <h2 id="authTitle">Login</h2>
+          <p id="authSubtitle" class="auth-subtitle">Please enter your credentials to access the portal.</p>
+
+          <div class="input-group">
+            <label id="authIdentifierLabel">Username or Email</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input id="authUsername" type="text" placeholder="e.g. rahul_admin">
+            </div>
+            <small id="usernameError"></small>
+          </div>
+
+          <div id="emailGroup" class="input-group hidden">
+            <label>Email Address</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <input id="authEmail" type="email" placeholder="name@example.com">
+            </div>
+            <small id="emailError"></small>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input id="authPassword" type="password" placeholder="••••••••">
+              <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility()">
+                <span id="toggleText">Show</span>
+              </button>
+            </div>
+            <small id="passwordError"></small>
+          </div>
+
+          <div id="roleGroup" class="input-group hidden">
+            <label>Account Type</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <select id="authRole">
+                <option value="USER">Standard User</option>
+                <option value="ADMIN">Administrator</option>
+              </select>
+            </div>
+            <small id="roleError"></small>
+          </div>
+
+          <button type="submit" class="primary-btn">Sign In</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main Application Section -->
+    <section id="appSection" class="hidden">
+      <!-- Quick Dashboard Help -->
+      <div class="help-dashboard-cards">
+        <div class="help-mini-card" onclick="openHelp()" style="cursor: pointer;">
+          <div class="help-icon-box blue"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+              stroke-width="2.5" fill="none">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="16" y1="11" x2="22" y2="11"></line>
+            </svg></div>
+          <div class="help-text">
+            <strong>Registration Tip</strong>
+            <p>Ensure email is unique and ID is 6 digits.</p>
+          </div>
+        </div>
+        <div class="help-mini-card" onclick="openHelp()" style="cursor: pointer;">
+          <div class="help-icon-box green"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+              stroke-width="2.5" fill="none">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg></div>
+          <div class="help-text">
+            <strong>Smart Search</strong>
+            <p>Filter by Name, ID, or Department instantly.</p>
+          </div>
+        </div>
+        <div class="help-mini-card" onclick="openHelp()" style="cursor: pointer;">
+          <div class="help-icon-box purple"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+              stroke-width="2.5" fill="none">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg></div>
+          <div class="help-text">
+            <strong>Data Exports</strong>
+            <p>Download CSV or PDF for offline reporting.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Container -->
+      <section id="employeeFormSection" class="card">
+        <div class="section-header">
+          <div class="title-with-help">
+            <h2>Add New Employee</h2>
+            <button class="info-circle" onclick="showFeatureHelp('form')">?</button>
+          </div>
+          <p>Fill in the details below to register a new team member.</p>
+        </div>
+
+        <form id="employeeForm" class="employee-form">
+          <input type="hidden" id="employeeId">
+          <div class="form-field"><label>Full Name</label><input id="name" type="text"
+              placeholder="e.g. Rahul Sharma"><small id="nameError"></small></div>
+          <div class="form-field"><label>Email Address</label><input id="email" type="email"
+              placeholder="rahul@company.com"><small id="empEmailError"></small></div>
+          <div class="form-row">
+            <div class="form-field"><label>Age</label><input id="age" type="number" placeholder="25"><small
+                id="ageError"></small></div>
+            <div class="form-field"><label>Mobile Number</label><input id="mobile" type="text"
+                placeholder="9876543210"><small id="mobileError"></small></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Department</label><select id="department">
+                <option value="">Select Dept</option>
+                <option>IT</option>
+                <option>HR</option>
+                <option>Finance</option>
+                <option>Sales</option>
+              </select><small id="departmentError"></small></div>
+            <div class="form-field"><label>Designation</label><input id="designation" type="text"
+                placeholder="e.g. Software Engineer"><small id="designationError"></small></div>
+          </div>
+          <div class="form-field"><label>Monthly Salary (₹)</label><input id="salary" type="number"
+              placeholder="50000"><small id="salaryError"></small></div>
+          <div class="form-actions"><button class="primary-btn" type="submit">Save Employee</button><button
+              type="button" class="secondary-btn" onclick="resetEmployeeForm()">Reset</button></div>
+        </form>
+      </section>
+
+      <!-- Directory Container -->
+      <section class="card">
+        <div class="table-header-box">
+          <div class="table-title">
+            <div class="title-with-help">
+              <h2>Employee Directory</h2>
+              <button class="info-circle" onclick="showFeatureHelp('directory')">?</button>
+            </div>
+            <p>A comprehensive list of all registered employees.</p>
+          </div>
+          <div class="export-group">
+            <button class="export-btn csv" onclick="exportExcel()">Export Excel</button>
+            <button class="export-btn pdf" onclick="exportPDF()">Export PDF</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-bar">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchBox" type="text" placeholder="Search team members..." oninput="renderEmployees()">
+          </div>
+          <div class="filter-box">
+            <label>Filter:</label>
+            <select id="filterDepartment" onchange="renderEmployees()">
+              <option value="">All Depts</option>
+              <option>IT</option>
+              <option>HR</option>
+              <option>Finance</option>
+              <option>Sales</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Employee Details</th>
+                <th>Age</th>
+                <th>Contact</th>
+                <th>Dept</th>
+                <th>Salary</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <div id="pageInfo" class="page-info"></div>
+          <div class="page-buttons"><button onclick="previousPage()">Previous</button><button
+              onclick="nextPage()">Next</button></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Help Center Modal -->
+  <div id="helpModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Help Center</h2>
+        <button class="close-modal" onclick="closeHelp()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-section">
+          <h3><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="16" y1="11" x2="22" y2="11"></line>
+            </svg> Adding New Employees</h3>
+          <ul>
+            <li><strong>Full Name:</strong> Enter the employee's legal name.</li>
+            <li><strong>Email:</strong> Must be a valid email format (e.g., name@company.com).</li>
+            <li><strong>6-Digit ID:</strong> The system automatically generates a unique 6-digit ID for each new entry.
+            </li>
+            <li><strong>Validation:</strong> All fields are mandatory except when noted. Errors will appear in red.</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <h3><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg> Managing the Directory</h3>
+          <ul>
+            <li><strong>Search:</strong> You can search by Name, Email, or Employee ID in real-time.</li>
+            <li><strong>Filtering:</strong> Use the department dropdown to narrow down the list.</li>
+            <li><strong>Editing:</strong> Click 'Edit' to pull data back into the form at the top.</li>
+            <li><strong>Role Access:</strong> Only 'Admin' users can Add, Edit, or Delete records.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="primary-btn" onclick="closeHelp()">Got it, thanks!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
